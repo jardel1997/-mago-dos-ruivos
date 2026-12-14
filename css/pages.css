@@ -1,0 +1,77 @@
+/* ===== Multipáginas (SEO) ===== */
+/* H1 da página inicial: mesmo visual da antiga linha "Especialista em cabelos ruivos" */
+.t1 h1.kw{display:block;width:90vw;max-width:none;margin:0 0 1.1em;font-family:Fraunces,Georgia,serif;font-size:clamp(.55rem,2.9vw,.95rem);letter-spacing:.08em;text-transform:uppercase;font-weight:500;font-style:normal;color:var(--cu);white-space:normal;line-height:1.4;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.t1 .h{margin:0}
+/* menu com 8 páginas */
+@media(min-width:801px){nav{gap:clamp(12px,1.5vw,24px);font-size:clamp(.78rem,.95vw,.92rem)}nav a[aria-current=page]{color:var(--ab)}}
+@media(max-width:800px){nav a{font-size:clamp(1.7rem,8vw,2.7rem)!important;line-height:1.12;padding:4px 0}nav{padding:12vh 9vw 14vh}}
+/* cabeçalho das páginas internas */
+.pg-head{position:relative;overflow:hidden;padding:clamp(150px,20vw,230px) 5vw clamp(60px,8vw,100px);background:radial-gradient(120% 90% at 70% 40%,var(--au),var(--es) 70%)}
+.pg-head h1{font-size:clamp(2.4rem,7vw,6rem);max-width:16ch;margin:0 0 24px}
+.pg-head .pg-lead{color:var(--ch);font-size:clamp(1rem,1.4vw,1.15rem);max-width:60ch}
+.pg-eyebrow,.dif-eyebrow{display:block;font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;color:var(--cu);font-weight:500;margin-bottom:18px}
+.crumb{display:flex!important;position:static!important;visibility:visible!important;clip-path:none!important;background:none!important;flex-direction:row!important;gap:8px!important;padding:0!important;margin:0 0 28px;font-size:.82rem!important;color:var(--sa);opacity:.8;transform:none!important;inset:auto!important;justify-content:flex-start!important;align-items:center!important}
+.crumb a{font:inherit!important;color:inherit!important;display:inline!important;padding:0!important;text-decoration:underline;text-underline-offset:3px}
+.crumb a::after{display:none!important}
+.pg-head .row{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
+.pg-head.nf{min-height:80vh;display:flex;align-items:center}
+/* prévias da home */
+#paginas{background:var(--es)}
+.pv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin-top:48px}
+.pv{position:relative;display:block;aspect-ratio:3/4;border-radius:999px 999px 10px 10px;overflow:hidden;text-decoration:none;isolation:isolate}
+.pv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 25%;transition:transform .8s cubic-bezier(.2,.8,.2,1);z-index:-1}
+.pv::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(33,22,19,.92));z-index:-1}
+.pv:hover img{transform:scale(1.06)}
+.pv-t{position:absolute;left:20px;right:20px;bottom:20px}
+.pv-t b{display:block;font:300 1.6rem/1.1 Fraunces,Georgia,serif}
+.pv:hover .pv-t b{font-style:italic;color:var(--ch)}
+.pv-t small{display:block;margin-top:6px;font-size:.85rem;color:var(--sa)}
+/* tons em detalhe */
+#tons-detalhe{background:var(--es)}
+.tone-d{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:6vw;align-items:center;padding:clamp(40px,6vw,80px) 0;border-top:1px solid rgba(232,216,198,.16)}
+.tone-d:first-child{border-top:0;padding-top:0}
+.tone-pic img,.tone-sw{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:300px 300px 8px 8px;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.tone-tx h2{color:var(--c);filter:brightness(1.35);margin-bottom:24px}
+.tone-tx p{color:var(--sa)}
+.tone-tx .btn{margin-top:10px}
+@media(max-width:800px){.tone-d{grid-template-columns:1fr;gap:28px}.tone-pic{max-width:340px}}
+/* artigo */
+.article{background:var(--es)}
+.art-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:6vw;align-items:start}
+.art-tx h2{font-size:clamp(1.6rem,3.4vw,2.6rem);margin:40px 0 16px}
+.art-tx h2:first-child{margin-top:0}
+.art-tx p{color:var(--sa)}
+.art-fig{margin:0;position:sticky;top:100px}
+.art-fig img{display:block;width:100%;height:auto;border-radius:300px 300px 8px 8px}
+.art-fig figcaption{font-family:Fraunces,serif;font-style:italic;color:var(--ch);font-size:.95rem;margin-top:14px}
+@media(max-width:800px){.art-grid{grid-template-columns:1fr}.art-fig{position:static;max-width:360px}}
+/* veja também */
+.seealso{background:var(--au)}
+.seealso h2{font-size:clamp(1.8rem,4vw,3rem)}
+.sa-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:36px}
+.sa-card{position:relative;display:block;padding:26px 54px 26px 24px;border:1px solid rgba(232,216,198,.22);border-radius:22px;text-decoration:none;transition:border-color .4s,background .4s}
+.sa-card:hover{border-color:var(--cu);background:rgba(255,255,255,.04)}
+.sa-card b{display:block;font:300 1.5rem/1.15 Fraunces,Georgia,serif}
+.sa-card span{display:block;margin-top:6px;font-size:.9rem;color:var(--sa)}
+.sa-card i{position:absolute;right:22px;top:50%;transform:translateY(-50%);font-style:normal;color:var(--cu);font-size:1.4rem;transition:transform .4s}
+.sa-card:hover i{transform:translate(6px,-50%)}
+/* contato */
+.ct-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:6vw;margin-top:40px;align-items:start}
+.ct-info h3{font-size:1.4rem;margin:0 0 8px;color:var(--te)}
+.ct-info p{margin:0 0 26px}
+.ct-info a{color:var(--cl)}
+.ct-info .gmaps-btn{color:inherit}
+.ct-media img{display:block;width:min(100%,520px);height:auto;border-radius:8px;margin:0 0 18px}
+.ct-map{display:block;width:100%;height:clamp(280px,40vw,420px);border:0;border-radius:8px;filter:sepia(.25) saturate(.9)}
+@media(max-width:800px){.ct-grid{grid-template-columns:1fr}}
+.faq-go{padding-top:0}
+/* rodapé */
+.fnav{display:flex!important;position:static!important;visibility:visible!important;clip-path:none!important;background:none!important;flex-direction:row!important;flex-wrap:wrap;justify-content:center!important;align-items:center!important;gap:10px 22px!important;padding:0!important;margin:28px auto 0;max-width:900px;transform:none!important;inset:auto!important}
+.fnav a{font:400 .85rem "Instrument Sans",system-ui,sans-serif!important;color:var(--sa)!important;display:inline!important;padding:0!important;opacity:.85!important}
+.fnav a:hover{color:var(--cu)!important}
+.fnav a::after,.crumb .nvh,.fnav .nvh{display:none!important}
+.fdata{margin:18px auto 0;max-width:none;font-size:.82rem;color:var(--sa);opacity:.8}
+.fdata a{color:inherit}
+/* páginas internas: seções da antiga página única ficam visíveis */
+.inner #tons,.inner #sobre{display:grid}
+.inner #tons{display:block}
