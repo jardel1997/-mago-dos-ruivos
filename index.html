@@ -960,12 +960,12 @@ const alts={i3:"Cabelo vermelho com mecha loira e franja",i5:"Cabelo ruivo inten
 const lab={i3:"Vermelho com mecha loira",i5:"Cobre longo em camadas",i7:"No salão dos Jardins",n1:"Auburn ondulado",n2:"Acobreado liso",n3:"Cobre intenso",n4:"Cacheado cobre",n5:"Mel avermelhado"};
 const cards=["i7","n2","n4","n3","n5","n1","i3","i5"].map(k=>`<div class="ph"><img src="${IMG[k]}" alt="${alts[k]}" draggable="false" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:center 24%;display:block"><small>${lab[k]}</small></div>`).join("");
 tr.innerHTML=cards+cards;
-let boost=0,x=0,drag=false,sx=0,s0=0;const half=()=>tr.scrollWidth/2+9;
+let boost=0,x=0,drag=false,sx=0,s0=0;const half=tr.scrollWidth/2+9;
 const reduce=false;
 let galleryVisible=false, galleryFrame=0;
 const galleryObserver=new IntersectionObserver(entries=>{galleryVisible=entries[0].isIntersecting;if(!galleryVisible){tr.style.willChange="auto"}else{tr.style.willChange="transform"}},{rootMargin:"120px"});
 galleryObserver.observe(tr);
-gsap.ticker.add(()=>{if(!galleryVisible)return;boost*=.92;if(!drag&&!reduce)x-=.6+boost;const h=half();x=((x%h)-h)%h;tr.style.transform=`translate3d(${x}px,0,0)`});
+gsap.ticker.add(()=>{if(!galleryVisible)return;boost*=.92;if(!drag&&!reduce)x-=.6+boost;x=((x%half)-half)%half;tr.style.transform=`translate3d(${x}px,0,0)`});
 tr.addEventListener("pointerdown",e=>{drag=true;sx=e.clientX;s0=x;tr.setPointerCapture(e.pointerId);tr.style.cursor="grabbing"});
 tr.addEventListener("pointermove",e=>{if(drag)x=s0+e.clientX-sx});
 ["pointerup","pointercancel"].forEach(n=>tr.addEventListener(n,()=>{drag=false;tr.style.cursor="grab"}));
@@ -987,7 +987,7 @@ gsap.registerPlugin(ScrollTrigger);
 ScrollTrigger.config({ignoreMobileResize:true});
 try{history.scrollRestoration="manual";if(location.hash)history.replaceState(null,"",location.pathname+location.search)}catch(e){}
 scrollTo(0,0);
-ScrollTrigger.create({onUpdate:s=>boost=Math.min(Math.abs(s.getVelocity())/90,18)});
+ScrollTrigger.create({onUpdate:s=>boost=Math.min(Math.abs(s.getVelocity())/90,4)});
 ScrollTrigger.create({start:60,onUpdate:s=>document.getElementById("hd").classList.toggle("solid",s.scroll()>60)});
 if(!reduce){
 gsap.from(".hc .h1 span",{yPercent:110,duration:1.4,stagger:.18,ease:"power4.out"});
@@ -1008,7 +1008,7 @@ document.getElementById("tn").innerHTML=tones.map(t=>`<div class="tb" style="bac
 let glOk=false,cam,scn,ren,on=true,prog=0,lastRenderedProg=-1;
 try{
 ren=new THREE.WebGLRenderer({canvas:document.getElementById("gl"),alpha:true,antialias:false,powerPreference:"low-power"});
-ren.setPixelRatio(Math.min(devicePixelRatio,1.25));scn=new THREE.Scene();cam=new THREE.PerspectiveCamera(60,1,.1,200);
+ren.setPixelRatio(Math.min(devicePixelRatio,innerWidth<800?1:1.25));scn=new THREE.Scene();cam=new THREE.PerspectiveCamera(60,1,.1,200);
 const N=innerWidth<800?36:80,cols=[0xB86A42,0xA95135,0xE8D8C6,0x713D32,0xc97c4c];
 for(let i=0;i<N;i++){const pts=[],ph=Math.random()*6,ax=(Math.random()-.5)*34,ay=(Math.random()-.5)*20;
 for(let k=0;k<=24;k++)pts.push(new THREE.Vector3(ax+Math.sin(k*.35+ph)*4,ay+Math.cos(k*.28+ph)*3,10-k*4));
