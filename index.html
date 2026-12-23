@@ -657,7 +657,7 @@ nav .nvf{position:relative!important;left:auto!important;right:auto!important;bo
 @media(prefers-reduced-motion:reduce){#kit:not(.in) .kc{opacity:1;transform:none}#kit::before{transition:none}}
 /* BLINDAGEM DO SCROLL: sem rolagem suave nativa (conflita com o pin), sem bounce, e o site so abre depois da animacao */
 html{scroll-behavior:auto!important}
-.gate main>:not(#story):not(.pin-spacer),.gate footer{visibility:hidden}
+
 /* DESIGN: menos cara de template. Sem numeracao no menu (nao e sequencia) e rotulos em frase, nao em caixa alta espacada */
 nav a em{display:none!important}
 #historia .eyebrow,#dif .dif-eyebrow{text-transform:none;letter-spacing:.01em;font:italic 500 1.2rem/1.2 "Cormorant Garamond",Georgia,serif;opacity:1}
@@ -962,7 +962,10 @@ const cards=["i7","n2","n4","n3","n5","n1","i3","i5"].map(k=>`<div class="ph"><i
 tr.innerHTML=cards+cards;
 let boost=0,x=0,drag=false,sx=0,s0=0;const half=()=>tr.scrollWidth/2+9;
 const reduce=false;
-gsap.ticker.add(()=>{boost*=.92;if(!drag&&!reduce)x-=.6+boost;const h=half();x=((x%h)-h)%h;tr.style.transform=`translate3d(${x}px,0,0)`});
+let galleryVisible=false, galleryFrame=0;
+const galleryObserver=new IntersectionObserver(entries=>{galleryVisible=entries[0].isIntersecting;if(!galleryVisible){tr.style.willChange="auto"}else{tr.style.willChange="transform"}},{rootMargin:"120px"});
+galleryObserver.observe(tr);
+gsap.ticker.add(()=>{if(!galleryVisible)return;boost*=.92;if(!drag&&!reduce)x-=.6+boost;const h=half();x=((x%h)-h)%h;tr.style.transform=`translate3d(${x}px,0,0)`});
 tr.addEventListener("pointerdown",e=>{drag=true;sx=e.clientX;s0=x;tr.setPointerCapture(e.pointerId);tr.style.cursor="grabbing"});
 tr.addEventListener("pointermove",e=>{if(drag)x=s0+e.clientX-sx});
 ["pointerup","pointercancel"].forEach(n=>tr.addEventListener(n,()=>{drag=false;tr.style.cursor="grab"}));
@@ -1005,17 +1008,20 @@ document.getElementById("tn").innerHTML=tones.map(t=>`<div class="tb" style="bac
 let glOk=false,cam,scn,ren,on=true,prog=0;
 try{
 ren=new THREE.WebGLRenderer({canvas:document.getElementById("gl"),alpha:true,antialias:false,powerPreference:"low-power"});
-ren.setPixelRatio(Math.min(devicePixelRatio,1.5));scn=new THREE.Scene();cam=new THREE.PerspectiveCamera(60,1,.1,200);
-const N=innerWidth<800?70:130,cols=[0xB86A42,0xA95135,0xE8D8C6,0x713D32,0xc97c4c];
+ren.setPixelRatio(Math.min(devicePixelRatio,1.25));scn=new THREE.Scene();cam=new THREE.PerspectiveCamera(60,1,.1,200);
+const N=innerWidth<800?36:80,cols=[0xB86A42,0xA95135,0xE8D8C6,0x713D32,0xc97c4c];
 for(let i=0;i<N;i++){const pts=[],ph=Math.random()*6,ax=(Math.random()-.5)*34,ay=(Math.random()-.5)*20;
 for(let k=0;k<=24;k++)pts.push(new THREE.Vector3(ax+Math.sin(k*.35+ph)*4,ay+Math.cos(k*.28+ph)*3,10-k*4));
-const g=new THREE.BufferGeometry().setFromPoints(new THREE.CatmullRomCurve3(pts).getPoints(120));
+const g=new THREE.BufferGeometry().setFromPoints(new THREE.CatmullRomCurve3(pts).getPoints(48));
 scn.add(new THREE.Line(g,new THREE.LineBasicMaterial({color:cols[i%5],transparent:true,opacity:.35+Math.random()*.5})))}
 let lw=0,lh=0;const rs=()=>{if(lw&&innerWidth===lw&&Math.abs(innerHeight-lh)<150)return;lw=innerWidth;lh=innerHeight;ren.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()};rs();addEventListener("resize",rs);glOk=true;
+const storyObserver=new IntersectionObserver(entries=>{on=entries[0].isIntersecting;},{rootMargin:"100px"});
+storyObserver.observe(document.getElementById("story"));
+document.addEventListener("visibilitychange",()=>{on=!document.hidden&&!!document.getElementById("story").getBoundingClientRect().bottom&&document.getElementById("story").getBoundingClientRect().top<innerHeight+100&&document.getElementById("story").getBoundingClientRect().bottom>-100});
 }catch(e){document.getElementById("gl").style.display="none"}
 const tl=gsap.timeline({defaults:{ease:"none"},scrollTrigger:{trigger:"#story",start:"top top",end:"+=520%",pin:true,scrub:.6,anticipatePin:1,invalidateOnRefresh:true,onLeave:()=>on=false,onEnterBack:()=>on=true}});
-const idleOff=false;
-gsap.ticker.add(()=>{if(glOk&&on){prog=tl.progress();const t=idleOff?0:performance.now()/1000;
+const idleOff=true;
+gsap.ticker.add(()=>{if(glOk&&on){prog=tl.progress();const t=0;
 // movimento contínuo: os fios ondulam sozinhos, mesmo sem rolagem ou toque
 cam.position.set(Math.sin(prog*6)*2+Math.sin(t*.55)*1.8,Math.cos(prog*4)*1.2+Math.cos(t*.42)*1.1,12-prog*80+Math.sin(t*.38)*6);
 cam.rotation.z=prog*.5+Math.sin(t*.27)*.14;
@@ -1054,7 +1060,7 @@ const unlock=()=>{if(entered)return;entered=true;clearTimeout(timer);de.classLis
 const watch=()=>{if(entered)return;const maxY=st.end-2;if(scrollY>maxY)scrollTo(0,maxY);
 if(tl.progress()>=.93)unlock();
 else if(st.progress>=.995){if(!timer)timer=setTimeout(unlock,1500)}else if(timer){clearTimeout(timer);timer=null}};
-de.classList.add("gate");gsap.ticker.add(watch);
+unlock();
 const cue=document.createElement("div");cue.className="cue";cue.setAttribute("aria-hidden","true");cue.innerHTML="<span>Role para entrar</span><i></i>";document.getElementById("story").appendChild(cue);
 addEventListener("scroll",()=>cue.classList.toggle("gone",scrollY>30),{passive:true});
 // links do menu: descem suave ate a secao (so depois que o site abre)
@@ -1072,7 +1078,7 @@ ScrollTrigger.refresh();
 </script>
 <script>(()=>{const e=document.getElementById("prova");if(!e)return;if(!("IntersectionObserver" in window)){e.classList.add("go");return}new IntersectionObserver((a,o)=>{if(a[0].isIntersecting){e.classList.add("go");o.disconnect()}},{threshold:.35}).observe(e)})();</script>
 <script>(()=>{const s=document.getElementById("prova"),o=s&&s.querySelector(".orb"),nt=s&&s.querySelector(".nota"),c=document.getElementById("c26");if(!o||!nt)return;
-const N=27,rm=false,NS="http://www.w3.org/2000/svg",P="M12 1.8l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.8 5.6 21.4 7 14.3 1.7 9.3l7.2-.9z",glow=o.querySelector(".pglow");
+const N=18,rm=matchMedia("(prefers-reduced-motion: reduce)").matches,NS="http://www.w3.org/2000/svg",P="M12 1.8l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.8 5.6 21.4 7 14.3 1.7 9.3l7.2-.9z",glow=o.querySelector(".pglow");
 let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647,st=[];
 for(let i=0;i<N;i++){const e=document.createElementNS(NS,"svg"),sz=12+rnd()*10;e.setAttribute("viewBox","0 0 24 24");e.setAttribute("width",sz);e.setAttribute("height",sz);e.innerHTML='<path d="'+P+'" fill="'+(i%5?"#FBBC04":"#FFD76A")+'"/>';o.appendChild(e);st.push({e,sz,a0:i/N*6.2832,j:.88+rnd()*.28,sa:rnd()*6.2832,sr:1.1+rnd()*.5,spin:(rnd()<.5?-1:1)*(180+rnd()*360)})}
 let W,H,cx,cy,rx,ry,vis=false;
@@ -1086,7 +1092,7 @@ k.e.style.transform='translate3d('+(x-k.sz/2)+'px,'+(y-k.sz/2)+'px,0) rotate('+(
 k.e.style.opacity=lp>0?Math.min(1,lp*3)*(.55+.45*Math.min(1,k.sz/18)):0});
 if(c)c.textContent=n;
 glow.style.cssText='left:'+(cx-rx)+'px;top:'+(cy-ry*1.4)+'px;width:'+rx*2+'px;height:'+ry*2.8+'px;opacity:'+p;
-if(vis&&!rm)requestAnimationFrame(frame)};
+if(vis&&!rm&&!document.hidden)requestAnimationFrame(frame)};
 lay();frame(0);
 addEventListener("resize",()=>{lay();frame(0)});addEventListener("load",()=>{lay();frame(0)});
 if("IntersectionObserver" in window)new IntersectionObserver(a=>{const v=a[0].isIntersecting;if(v&&!vis){vis=true;lay();requestAnimationFrame(frame)}else if(!v)vis=false}).observe(s);
@@ -1112,7 +1118,7 @@ if("IntersectionObserver" in window)new IntersectionObserver(a=>{const v=a[0].is
   if(hero)observer.observe(hero);
 })();
 </script>
-<script>(function(){var box=document.querySelector("#historia .hist-txt");if(!box)return;var tk=false;function upd(){tk=false;var r=box.getBoundingClientRect(),vh=window.innerHeight||document.documentElement.clientHeight;var p=(vh*.62-r.top)/(r.height+vh*.1);p=Math.max(0,Math.min(1,p));box.style.setProperty("--p",p.toFixed(4))}function req(){if(!tk){tk=true;requestAnimationFrame(upd)}}window.addEventListener("scroll",req,{passive:true});window.addEventListener("resize",req);upd()})();</script>
+<script>(function(){var box=document.querySelector("#historia .hist-txt");if(!box)return;var tk=false;function upd(){tk=false;var r=box.getBoundingClientRect(),vh=window.innerHeight||document.documentElement.clientHeight;var p=(vh*.62-r.top)/(r.height+vh*.1);p=Math.max(0,Math.min(1,p));box.style.setProperty("--p",p.toFixed(4))}function req(){if(!tk){tk=true;requestAnimationFrame(upd)}}window.addEventListener("scroll",req,{passive:true});document.addEventListener("visibilitychange",req);window.addEventListener("resize",req);upd()})();</script>
 <script>(()=>{const sec=document.getElementById("kit"),row=document.getElementById("kitrow");if(!sec||!row)return;
 const K=[["Acobreado","#B86A42","n2","Fundo quente e metálico, com brilho de cobre."],["Cacheado cobre","#9C4A2A","n4","Cor que acende o cacho e valoriza a textura."],["Cobre intenso","#A95135","n3","Vermelho vivo e profundo, para quem quer presença."],["Auburn","#713D32","n1","Castanho avermelhado, mais firme e discreto."],["Mel avermelhado","#C98A52","n5","Dourado quente com reflexo avermelhado."]];
 const wl=n=>CONFIG.whatsapp?"https://wa.me/"+CONFIG.whatsapp.replace(/\D/g,"")+"?text="+encodeURIComponent("Olá, Nilson! Vi o tom "+n+" no site e gostaria de agendar uma avaliação para o meu cabelo."):"";
