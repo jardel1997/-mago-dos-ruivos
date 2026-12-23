@@ -1005,7 +1005,7 @@ s1.src=IMG.i7;c1.src=IMG.n2;c2.src=IMG.n3;c3.src=IMG.n5;rv1.src=IMG.n4;pr1.src=I
 const bg=t=>t[2]?`linear-gradient(180deg,rgba(41,34,31,.1),rgba(41,34,31,.8)),url(${IMG[t[2]]}) center/cover`:`linear-gradient(180deg,${t[1]},#29221F 160%)`;
 document.getElementById("tn").innerHTML=tones.map(t=>`<div class="tb" style="background:${bg(t)}"><b>${t[0]}</b></div>`).join("");
 // WebGL: fios 3D que a câmera atravessa
-let glOk=false,cam,scn,ren,on=true,prog=0;
+let glOk=false,cam,scn,ren,on=true,prog=0,lastRenderedProg=-1;
 try{
 ren=new THREE.WebGLRenderer({canvas:document.getElementById("gl"),alpha:true,antialias:false,powerPreference:"low-power"});
 ren.setPixelRatio(Math.min(devicePixelRatio,1.25));scn=new THREE.Scene();cam=new THREE.PerspectiveCamera(60,1,.1,200);
@@ -1014,14 +1014,14 @@ for(let i=0;i<N;i++){const pts=[],ph=Math.random()*6,ax=(Math.random()-.5)*34,ay
 for(let k=0;k<=24;k++)pts.push(new THREE.Vector3(ax+Math.sin(k*.35+ph)*4,ay+Math.cos(k*.28+ph)*3,10-k*4));
 const g=new THREE.BufferGeometry().setFromPoints(new THREE.CatmullRomCurve3(pts).getPoints(48));
 scn.add(new THREE.Line(g,new THREE.LineBasicMaterial({color:cols[i%5],transparent:true,opacity:.35+Math.random()*.5})))}
-let lw=0,lh=0;const rs=()=>{if(lw&&innerWidth===lw&&Math.abs(innerHeight-lh)<150)return;lw=innerWidth;lh=innerHeight;ren.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()};rs();addEventListener("resize",rs);glOk=true;
+let lw=0,lh=0;const rs=()=>{if(lw&&innerWidth===lw&&Math.abs(innerHeight-lh)<150)return;lw=innerWidth;lh=innerHeight;ren.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()};rs();ren.render(scn,cam);addEventListener("resize",rs);glOk=true;
 const storyObserver=new IntersectionObserver(entries=>{on=entries[0].isIntersecting;},{rootMargin:"100px"});
 storyObserver.observe(document.getElementById("story"));
 document.addEventListener("visibilitychange",()=>{on=!document.hidden&&!!document.getElementById("story").getBoundingClientRect().bottom&&document.getElementById("story").getBoundingClientRect().top<innerHeight+100&&document.getElementById("story").getBoundingClientRect().bottom>-100});
 }catch(e){document.getElementById("gl").style.display="none"}
 const tl=gsap.timeline({defaults:{ease:"none"},scrollTrigger:{trigger:"#story",start:"top top",end:"+=520%",pin:true,scrub:.6,anticipatePin:1,invalidateOnRefresh:true,onLeave:()=>on=false,onEnterBack:()=>on=true}});
 const idleOff=true;
-gsap.ticker.add(()=>{if(glOk&&on){prog=tl.progress();const t=0;
+gsap.ticker.add(()=>{if(glOk&&on){const nextProg=tl.progress();if(Math.abs(nextProg-lastRenderedProg)<0.0005)return;lastRenderedProg=nextProg;prog=nextProg;const t=0;
 // movimento contínuo: os fios ondulam sozinhos, mesmo sem rolagem ou toque
 cam.position.set(Math.sin(prog*6)*2+Math.sin(t*.55)*1.8,Math.cos(prog*4)*1.2+Math.cos(t*.42)*1.1,12-prog*80+Math.sin(t*.38)*6);
 cam.rotation.z=prog*.5+Math.sin(t*.27)*.14;
