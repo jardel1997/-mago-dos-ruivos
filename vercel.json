@@ -1,5 +1,9 @@
 {
   "cleanUrls": true,
+  "rewrites": [
+    { "source": "/fotos/foto-:n(\\d+)-m.webp", "destination": "/foto-:n.webp" },
+    { "source": "/fotos/:file", "destination": "/:file" }
+  ],
   "headers": [
     {
       "source": "/assets/(.*)",
