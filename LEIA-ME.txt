@@ -1,0 +1,17 @@
+MAGOS DOS RUIVOS — FOTOS PARA O SITE
+
+ESTRUTURA:
+fotos/
+  foto-01.webp
+  foto-02.webp
+  ...
+  foto-18.webp
+
+IMPORTANTE:
+O site publicado procura as imagens dentro da pasta "fotos".
+No GitHub, os arquivos precisam ficar na pasta fotos/ na raiz do repositório,
+ao lado do index.html. Não basta enviar este ZIP sem extrair: o GitHub guarda
+o ZIP como um arquivo e não publica automaticamente as imagens que estão dentro.
+
+Depois de extrair, envie a pasta "fotos" inteira para a raiz do repositório
+jardel1997/-mago-dos-ruivos, mantendo os nomes dos arquivos.
