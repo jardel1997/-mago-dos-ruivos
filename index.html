@@ -1238,15 +1238,15 @@ html.lite #prova .review-photo-wrap::before{filter:none!important}
 .selo25 .mecha{fill:none;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100}
 .selo25 .m1{stroke:#E8772E;stroke-width:1.6}
 .selo25 .m2{stroke:#B86A42;stroke-width:1.2;opacity:.7}
-.selo25.on .mecha{animation:mecha25 2.4s cubic-bezier(.4,0,.2,1) .5s forwards}
-.selo25.on .m2{animation-delay:1.4s}
+.selo25.on .mecha{animation:mecha25 1.2s cubic-bezier(.4,0,.2,1) .25s forwards}
+.selo25.on .m2{animation-delay:.7s}
 @keyframes mecha25{to{stroke-dashoffset:0}}
 @media(prefers-reduced-motion:reduce){.selo25 .mecha{animation:none!important;stroke-dashoffset:0}}
 .selo25 .nome25{fill:#6E2A16;font:italic 500 29px "Cormorant Garamond",Georgia,serif}
 .selo25 .rubrica{fill:none;stroke:#B85A2A;stroke-width:1.7;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100}
 .selo25 .assinatura{clip-path:inset(-20% 100% -20% -5%)}
-.selo25.fim .assinatura{animation:assina25 1.8s cubic-bezier(.45,.05,.35,1) 1.3s forwards}
-.selo25.fim .rubrica{animation:mecha25 1s ease-out 2.7s forwards}
+.selo25.fim .assinatura{animation:assina25 .9s cubic-bezier(.45,.05,.35,1) .65s forwards}
+.selo25.fim .rubrica{animation:mecha25 .5s ease-out 1.35s forwards}
 @keyframes assina25{from{clip-path:inset(-20% 100% -20% -5%)}to{clip-path:inset(-20% -10% -20% -5%)}}
 @media(prefers-reduced-motion:reduce){.selo25 .assinatura{clip-path:none!important;animation:none!important}.selo25 .rubrica{animation:none!important;stroke-dashoffset:0}}
 .selo25 .al{font:italic 400 60px Fraunces,"Cormorant Garamond",Georgia,serif;fill:url(#cobre25);opacity:0;transform-box:fill-box;transform-origin:50% 100%}
@@ -1318,7 +1318,7 @@ html.lite #prova .review-photo-wrap::before{filter:none!important}
 </style>
 <style id="selo-uma-vez">
 .selo25.fim svg,.selo25.on .disco,.selo25.on .arco{animation:none}
-.selo25.fim .al{animation:ano25 .9s ease-out calc(.3s + var(--i)*.14s) both}
+.selo25.fim .al{animation:ano25 .5s ease-out calc(.15s + var(--i)*.07s) both}
 @keyframes ano25{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 </style>
 <style id="mapa-maior">.btn.gmaps-btn .gmaps-logo{width:46px;height:46px;flex-basis:46px}</style>
@@ -1761,7 +1761,7 @@ const hd=document.getElementById("hd"),chk=()=>{if(!hd)return;const r=sec.getBou
 var arco=e.querySelector(".arco"),fotos=e.querySelectorAll(".fotos image"),ult=-1;
 function limpa(){cancelAnimationFrame(r);e.classList.remove("conta","fim");arco.style.strokeDashoffset="";ult=-1}
 function fim(){limpa();n.textContent=25;e.classList.add("fim")}
-function go(){limpa();e.classList.add("on");if(matchMedia("(prefers-reduced-motion:reduce)").matches)return fim();var L=[];try{L=["n1","n2","n3","n4","n5","i3","i4","i5"].map(function(k){return IMG[k]}).filter(Boolean)}catch(x){}var t0=null;n.textContent=1;arco.style.strokeDashoffset=100;e.classList.add("conta");r=requestAnimationFrame(function f(t){if(t0===null)t0=t;var k=Math.min(1,(t-t0)/5600);n.textContent=1+Math.floor(24*k);arco.style.strokeDashoffset=100*(1-k);var i=Math.min(L.length-1,Math.floor(k*L.length));if(L.length&&i!==ult){var novo=fotos[(i%2)],velho=fotos[1-(i%2)];novo.setAttribute("href",L[i]);novo.parentNode.insertBefore(novo,velho.nextSibling);novo.classList.remove("entra");void novo.getBoundingClientRect();novo.classList.add("entra");ult=i}if(k<1)r=requestAnimationFrame(f);else fim()})}
+function go(){limpa();e.classList.add("on");if(matchMedia("(prefers-reduced-motion:reduce)").matches)return fim();var L=[];try{L=["n1","n2","n3","n4","n5","i3","i4","i5"].map(function(k){return IMG[k]}).filter(Boolean)}catch(x){}var t0=null;n.textContent=1;arco.style.strokeDashoffset=100;e.classList.add("conta");r=requestAnimationFrame(function f(t){if(t0===null)t0=t;var k=Math.min(1,(t-t0)/2800);n.textContent=1+Math.floor(24*k);arco.style.strokeDashoffset=100*(1-k);var i=Math.min(L.length-1,Math.floor(k*L.length));if(L.length&&i!==ult){var novo=fotos[(i%2)],velho=fotos[1-(i%2)];novo.setAttribute("href",L[i]);novo.parentNode.insertBefore(novo,velho.nextSibling);novo.classList.remove("entra");void novo.getBoundingClientRect();novo.classList.add("entra");ult=i}if(k<1)r=requestAnimationFrame(f);else fim()})}
 if(!("IntersectionObserver" in window))return go();
 new IntersectionObserver(function(a){var x=a[a.length-1];if(x.isIntersecting&&x.intersectionRatio>=.35){if(!vis){vis=true;go()}}else if(!x.isIntersecting){vis=false;limpa();n.textContent=25;e.classList.remove("on")}},{threshold:[0,.35]}).observe(e)})();</script>
 <script>(function(){if(!("IntersectionObserver" in window))return;var d=document.body;d.classList.add("js-mecha");var o=new IntersectionObserver(function(a){a.forEach(function(x){x.target.classList.toggle("on",x.isIntersecting)})});d.querySelectorAll(".mecha").forEach(function(m){o.observe(m)})})();</script>
